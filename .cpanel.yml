@@ -1,0 +1,11 @@
+---
+# cPanel Git deployment configuration for the Phatsema website.
+# Build locally with `cd site && npm run build`, then commit site/dist.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/valosyst/public_html/ph.valosystems.co.za
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/find $DEPLOYPATH -mindepth 1 -maxdepth 1 -exec /bin/rm -rf {} +
+    - /bin/cp -R site/dist/. $DEPLOYPATH
+    - /bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} +
+    - /bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} +

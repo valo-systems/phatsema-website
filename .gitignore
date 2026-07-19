@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+site/node_modules/
+*.tsbuildinfo
+vite.config.ts.timestamp-*.mjs
+.env
+.env.*
+!.env.example

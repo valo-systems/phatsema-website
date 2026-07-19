@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --scrim-hero: linear-gradient(
+      100deg,
+      rgba(6, 15, 28, 0.94) 0%,
+      rgba(6, 15, 28, 0.82) 42%,
+      rgba(6, 15, 28, 0.45) 78%,
+      rgba(6, 15, 28, 0.25) 100%
+    );
+    --scrim-card: linear-gradient(180deg, rgba(6, 15, 28, 0) 35%, rgba(6, 15, 28, 0.88) 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink-900 font-sans text-body antialiased;
+    /* Anchor offset so the sticky header never obscures a focused target.
+       WCAG 2.2 SC 2.4.11 Focus Not Obscured. */
+    scroll-padding-top: 7rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold text-ink-900;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  /* Focus is never suppressed. The previous site carried ten
+     `outline: none` rules: WCAG 2.4.7 failure. */
+  :focus-visible {
+    outline: 3px solid theme('colors.ink.900');
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .bg-ink-950 :focus-visible,
+  .bg-ink-900 :focus-visible {
+    outline-color: theme('colors.amber.500');
+  }
+
+  ::selection {
+    background: theme('colors.brand.600');
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-5 md:px-8 lg:px-12 xl:px-16;
+  }
+
+  .section-y {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Fine engineering grid: a restrained brand texture that echoes the
+     concentric geometry of the logo mark without importing an image. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(6, 15, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 15, 28, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .rule-accent {
+    @apply block h-1 w-14 rounded-full bg-amber-500;
+  }
+}
+
+/* Motion is functional only, and always optional.
+   Content is never hidden pending animation. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
